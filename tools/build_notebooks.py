@@ -504,9 +504,11 @@ print('elapsed %.1f s' % (time.time() - t_start))"""),
 ('code', FOOT)]
 
 
-def build():
+def build(only=None):
     here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
     for name, cells in NB.items():
+        if only and not any(name.startswith(o) for o in only):
+            continue
         nb = nbf.v4.new_notebook()
         nb.metadata = {'kernelspec': {'name': 'python3', 'display_name': 'Python 3', 'language': 'python'},
                        'language_info': {'name': 'python'}}
@@ -517,4 +519,5 @@ def build():
 
 
 if __name__ == '__main__':
-    build()
+    import sys
+    build(sys.argv[1:] or None)      # optional prefixes, e.g. "04" to rebuild only one notebook
